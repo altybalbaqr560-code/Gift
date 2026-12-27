@@ -3,817 +3,562 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لأغلى شخص عندي</title>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <title>إلى دعاء — عالمنا الصغير</title>
   <style>
     :root {
-      --bg-dark: #2a0612;
-      --bg-light: #4a0e20;
-      --gold: #d4af37;
-      --gold-light: #f3d77f;
-      --envelope: #73162b;
-      --envelope-flap: #8c1d37;
-      --text-cream: #f8e8c8;
+      --bg-dark: #19060b;
+      --bg-card: #2a0a13;
+      --gold: #e5be63;
+      --gold-soft: #f6e2a6;
+      --text: #fff7f3;
+      --muted: #e5c9c2;
+      --danger: #ff948a;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, var(--bg-light), var(--bg-dark) 75%);
-      color: var(--text-cream);
-      font-family: 'Tajawal', sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #4d0e1f 0%, var(--bg-dark) 72%);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      overflow-x: hidden;
+      padding: 22px 14px;
     }
 
     .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 560px;
+      background: rgba(42, 10, 19, 0.94);
+      border: 1px solid rgba(229, 190, 99, 0.35);
+      border-radius: 26px;
+      padding: 26px 20px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6);
       text-align: center;
-      animation: fadeIn 0.9s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
+    .eyebrow {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
     }
 
-    .subtitle {
-      font-size: 1rem;
-      letter-spacing: 1px;
-      color: var(--text-cream);
-      opacity: 0.85;
-      margin-bottom: 10px;
+    h1 {
+      color: var(--gold-soft);
+      font-size: 1.55rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
     }
 
-    .main-title {
-      font-family: 'Amiri', serif;
-      font-size: 2.1rem;
-      line-height: 1.5;
-      color: var(--gold-light);
-      margin-bottom: 35px;
-      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.25);
-    }
-
-    /* تصميم الظرف */
-    .envelope-wrapper {
-      position: relative;
-      width: 260px;
-      height: 170px;
-      margin: 0 auto 38px;
-      cursor: pointer;
-      transition: transform 0.3s ease;
-    }
-
-    .envelope-wrapper:hover {
-      transform: translateY(-4px) scale(1.02);
-    }
-
-    .envelope {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: var(--envelope);
-      border-radius: 6px;
-      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-
-    .envelope::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent 60%);
-    }
-
-    .flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 0;
-      border-left: 130px solid transparent;
-      border-right: 130px solid transparent;
-      border-top: 96px solid var(--envelope-flap);
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.28));
-      z-index: 2;
-    }
-
-    .seal {
-      position: absolute;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #f7e18f, var(--gold) 65%, #9d7b1e);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 0 6px rgba(255,255,255,0.45);
+    .envelope-box {
+      width: 215px;
+      height: 136px;
+      margin: 0 auto 20px;
+      background: linear-gradient(145deg, #7d152d, #490817);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 3;
-      color: #6b4e0d;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .seal {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-soft), var(--gold));
+      color: #360712;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1.5rem;
+      font-weight: 700;
     }
 
-    /* الأزرار */
     .btn {
-      display: inline-block;
       width: 100%;
-      max-width: 270px;
-      padding: 13px 28px;
+      padding: 13px 16px;
       border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--gold-light);
-      font-family: 'Tajawal', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .btn:hover {
-      background: var(--gold);
-      color: #2a0612;
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
-    }
-
-    .ornament {
-      margin-top: 28px;
-      color: var(--gold);
-      opacity: 0.75;
-      font-size: 1.1rem;
-      letter-spacing: 3px;
-    }
-
-    /* شاشات الانتقال */
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    /* شاشة كلمة السر والرسالة */
-    .card {
-      background: rgba(42, 6, 18, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 18px;
-      padding: 30px 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    .card h2 {
-      font-family: 'Amiri', serif;
-      color: var(--gold-light);
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      font-size: 0.95rem;
-      opacity: 0.85;
-      margin-bottom: 20px;
-    }
-
-    .input-group {
-      margin-bottom: 16px;
-    }
-
-    input[type="password"] {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-cream);
+      border: none;
       font-size: 1rem;
-      text-align: center;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #29060f;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-soft);
+      border: 1px solid rgba(229, 190, 99, 0.55);
+      margin-top: 10px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.35s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .field { margin: 14px 0 8px; text-align: right; }
+    label { display: block; color: var(--muted); font-size: 0.9rem; margin-bottom: 6px; }
+
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 190, 99, 0.45);
+      background: #150308;
+      color: var(--text);
+      font-size: 1rem;
       outline: none;
-      font-family: 'Tajawal', sans-serif;
     }
 
-    input[type="password"]:focus {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+    .hint { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
+    .error-msg { color: var(--danger); font-size: 0.9rem; min-height: 22px; margin-bottom: 6px; }
+
+    .counter-card {
+      background: rgba(21, 3, 8, 0.72);
+      border: 1px solid rgba(229, 190, 99, 0.35);
+      border-radius: 18px;
+      padding: 16px 12px;
+      margin-bottom: 18px;
     }
 
-    .error-msg {
-      color: #ff8e9e;
-      font-size: 0.9rem;
-      min-height: 22px;
+    .counter-title {
+      color: var(--gold-soft);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 10px 6px;
+      border: 1px solid rgba(229, 190, 99, 0.2);
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--gold-soft);
+    }
+
+    .time-box span { font-size: 0.78rem; color: var(--muted); }
+
+    .gallery-card {
+      background: rgba(21, 3, 8, 0.72);
+      border: 1px solid rgba(229, 190, 99, 0.35);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      background: #120206;
+    }
+
+    .gallery-caption {
+      padding: 14px 16px;
+      text-align: right;
+    }
+
+    .gallery-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: #29060f;
+      background: var(--gold-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .gallery-caption p {
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 0.96rem;
+    }
+
+    .gallery-controls {
+      display: flex;
+      gap: 10px;
+      padding: 0 16px 16px;
+    }
+
+    .gallery-controls .btn { margin-top: 0; }
+
+    .mood-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(229, 190, 99, 0.28);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      text-align: right;
+    }
+
+    .mood-box h2 {
+      font-size: 1.05rem;
+      color: var(--gold-soft);
       margin-bottom: 10px;
     }
 
-    /* الرسالة الداخلية */
-    .letter-box {
-      text-align: right;
-      line-height: 1.95;
-      font-size: 1.05rem;
-      margin-bottom: 22px;
+    .mood-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .letter-box h3 {
-      font-family: 'Amiri', serif;
-      color: var(--gold-light);
-      font-size: 1.65rem;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .letter-box p {
-      margin-bottom: 14px;
-      opacity: 0.96;
-    }
-
-    .signature {
-      margin-top: 18px;
-      font-family: 'Amiri', serif;
-      font-size: 1.3rem;
-      color: var(--gold-light);
-      text-align: left;
-    }
-
-    /* قسم الذكريات والصورة */
-    .memory-section {
-      margin: 26px 0 22px;
-      padding-top: 20px;
-      border-top: 1px dashed rgba(212, 175, 55, 0.35);
-    }
-
-    .memory-title {
-      font-family: 'Amiri', serif;
-      font-size: 1.4rem;
-      color: var(--gold-light);
-      margin-bottom: 14px;
-    }
-
-    .memory-frame {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: 14px;
-      padding: 10px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .memory-frame img {
-      width: 100%;
-      max-height: 420px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .memory-caption {
-      margin-top: 10px;
-      font-size: 0.95rem;
-      color: var(--text-cream);
-      opacity: 0.9;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-top: 18px;
-      color: var(--gold-light);
-      font-size: 0.9rem;
+    .mood-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 190, 99, 0.45);
+      background: #1a040a;
+      color: var(--gold-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
-      opacity: 0.8;
-      text-decoration: underline;
+    }
+
+    .mood-btn.active {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #29060f;
+    }
+
+    .mood-text {
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 0.95rem;
+      min-height: 54px;
+    }
+
+    .chapters {
+      display: grid;
+      gap: 12px;
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    .chapter {
+      background: rgba(255, 255, 255, 0.04);
+      border-right: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .chapter strong {
+      display: block;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .chapter p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.94rem;
+    }
+
+    .toast {
+      margin-top: 10px;
+      color: var(--gold-soft);
+      font-size: 0.9rem;
+      min-height: 20px;
     }
   </style>
 </head>
 <body>
+  <main class="container">
+    <!-- الشاشة 1: الظرف -->
+    <section id="screen-envelope" class="screen active">
+      <p class="eyebrow">إلى دعاء — شريكة العمر القادمة في 2027</p>
+      <h1>صنعت لك عالمًا صغيرًا، لا يوجد فيه سوانا.</h1>
+      <div class="envelope-box" aria-hidden="true">
+        <div class="seal">♥</div>
+      </div>
+      <button id="btn-open" class="btn btn-gold" type="button">افتحها</button>
+    </section>
 
-  <div class="container">
-    <!-- الشاشة الأولى: الظرف -->
-    <section id="cover-screen" class="screen active">
-      <div class="subtitle">لأغلى شخص عندي</div>
-      <h1 class="main-title">صنعت لك عالمًا صغيرًا،<br>لا يوجد فيه سوانا.</h1>
+    <!-- الشاشة 2: كلمة السر -->
+    <section id="screen-lock" class="screen">
+      <p class="eyebrow">مقفول بحب ودعاء</p>
+      <h1>اكتبي كلمة السر</h1>
+      <form id="lock-form">
+        <div class="field">
+          <label for="pass-input">كلمة السر</label>
+          <input id="pass-input" type="password" autocomplete="off" placeholder="أدخلي كلمة السر..." required />
+        </div>
+        <p class="hint">تلميح: لقبك الأغلى عند الطيب.</p>
+        <p id="error-msg" class="error-msg"></p>
+        <button class="btn btn-gold" type="submit">دخول</button>
+        <button id="btn-toggle-pass" class="btn btn-outline" type="button">إظهار كلمة السر</button>
+        <button id="btn-back-env" class="btn btn-outline" type="button">رجوع للظرف</button>
+      </form>
+    </section>
 
-      <div class="envelope-wrapper" onclick="showScreen('password-screen')">
-        <div class="envelope">
-          <div class="flap"></div>
-          <div class="seal">❤</div>
+    <!-- الشاشة 3: المحتوى والذكريات -->
+    <section id="screen-gift" class="screen">
+      <p class="eyebrow">مفتوح لعيونك يا دعاء</p>
+      <h1>من خطوبتنا إلى بيتنا في 2027</h1>
+
+      <!-- العدّاد الزمني -->
+      <div class="counter-card">
+        <div class="counter-title">مضى على خطوبتنا منذ 26 سبتمبر 2026</div>
+        <div class="counter-grid">
+          <div class="time-box"><strong id="c-days">0</strong><span>يوم</span></div>
+          <div class="time-box"><strong id="c-hours">0</strong><span>ساعة</span></div>
+          <div class="time-box"><strong id="c-mins">0</strong><span>دقيقة</span></div>
+          <div class="time-box"><strong id="c-secs">0</strong><span>ثانية</span></div>
         </div>
       </div>
 
-      <button class="btn" onclick="showScreen('password-screen')">افتحها</button>
-      <div class="ornament">✦ ─ ♡ ─ ✦</div>
-    </section>
-
-    <!-- الشاشة الثانية: كلمة السر -->
-    <section id="password-screen" class="screen">
-      <div class="card">
-        <h2>أدخلي كلمة السر</h2>
-        <p>هذا المكان خاص بنا فقط</p>
-
-        <div class="input-group">
-          <input id="passInput" type="password" placeholder="اكتبي كلمة السر هنا..." onkeypress="handleEnter(event)">
+      <!-- ألبوم الصور والذكريات -->
+      <div class="gallery-card">
+        <img id="gallery-img" src="photo.jpg" alt="ذكرى من ذكرياتنا" />
+        <div class="gallery-caption">
+          <span id="gallery-tag" class="gallery-tag">الخطوبة</span>
+          <p id="gallery-text"></p>
         </div>
-        <div id="errorMsg" class="error-msg"></div>
-
-        <button class="btn" onclick="checkPassword()">دخول</button>
-        <div>
-          <span class="back-link" onclick="showScreen('cover-screen')">رجوع</span>
+        <div class="gallery-controls">
+          <button id="btn-prev" class="btn btn-outline" type="button">السابق</button>
+          <button id="btn-next" class="btn btn-gold" type="button">التالي</button>
         </div>
       </div>
-    </section>
 
-    <!-- الشاشة الثالثة: الرسالة والذكريات -->
-    <section id="letter-screen" class="screen">
-      <div class="card">
-        <div class="letter-box">
-          <h3>إلى خطيبتي الغالية</h3>
-          <p>
-            كيف تريدين من مجنون الجمال أن يتصرف بعقلانية، وهو يرى امرأة استطاعت أن تربك مشاعره بكلمة، ثم تعيده إلى نقطة المراهقة. وأعترف لكِ بشيء... أنا مجنون لا يحب أن يطلب الاهتمام، ولا يجيد أن يقول إنه افتقد أحدا، لكنني معك أرتكب كل الحماقات التي كنت أسخر منها في السابق.
-          </p>
-          <p>
-            تستفزين هدوئي، وتختبرين صبري، وتتصرفين وكأنك لا تعرفين مقدار تأثيرك في... ثم تأتين بكلمة عادية، فتجدينني قد نسيت كل ما كنت أنوي عتابك عليه.
-          </p>
-          <p>
-            لا أعرف كيف استطعت أن تجمعي بين قدرتك على إغضابي وقدرتك على مصالحة دون أن تعتذري حتي،
-          </p>
-          <p>
-            لكن تذكري شيئا واحدا أنا لست مجنون يبحث عن امرأة توافقه في كل شيء، بل مجنون أحب جمال المراه يستطيع أن يختلف معها ألف مرة، ثم يظل في نهاي كل خلاف يتمنى ألّا يخسر ذاك الجمال.
-          </p>
-          <p>
-            وهذه مشكلتي معك... أنني كلما حاولت الانتصار عليك، اكتشفتُ أنني أكثر رجل يخشى أن يفقد الجمال.
-          </p>
-          <div class="signature">من: خطيبك الطيب</div>
+      <!-- رسائل المزاج السريعة -->
+      <div class="mood-box">
+        <h2>رسائل سريعة حسب إحساسك</h2>
+        <div class="mood-buttons">
+          <button class="mood-btn active" data-mood="miss" type="button">لما تشتاقي</button>
+          <button class="mood-btn" data-mood="tired" type="button">لما تتعبي</button>
+          <button class="mood-btn" data-mood="happy" type="button">لما تفرحي</button>
         </div>
-
-        <!-- صورة الذكريات -->
-        <div class="memory-section">
-          <div class="memory-title">✦ من أجمل ذكرياتنا ✦</div>
-          <div class="memory-frame">
-            <img src="photo.jpg" alt="ذكرياتنا يوم التخرج">
-            <div class="memory-caption">لحظة جمعتنا وتستاهل تفضل محفوظة هنا دايمًا ❤</div>
-          </div>
-        </div>
-
-        <button class="btn" onclick="showScreen('cover-screen')">إغلاق الظرف</button>
+        <p id="mood-text" class="mood-text"></p>
       </div>
+
+      <!-- فصول القصة -->
+      <div class="chapters">
+        <div class="chapter">
+          <strong>ذكرى أيام الجامعة</strong>
+          <p>أيام البدايات والمحاضرات اللي علمتنا الصبر، بس أجمل ما فيها إنك كنتِ تكمّلي صورة اليوم وتخلّي التعب أهون.</p>
+        </div>
+        <div class="chapter">
+          <strong>فرحة التخريج</strong>
+          <p>يوم لبسنا الروب ورفعنا القبعات ما كان نهاية تعب وبس؛ كان أول سلم نبني عليه مستقبلنا سوا.</p>
+        </div>
+        <div class="chapter">
+          <strong>الخطوبة ووعد 2027</strong>
+          <p>من 26 سبتمبر 2026 والقلب مطمئن إنك خطيبتي والبيت الجاي في 2027 بإذن الله. أدعو الله أن يجمعنا على مودة ورحمة لا تنقطع.</p>
+        </div>
+      </div>
+
+      <button id="btn-copy" class="btn btn-gold" type="button">نسخ رابط الهدية</button>
+      <button id="btn-lock" class="btn btn-outline" type="button">إغلاق الظرف</button>
+      <p id="toast-msg" class="toast"></p>
     </section>
-  </div>
+  </main>
 
   <script>
-    const SECRET_PASSWORD = "حبيبة الطيب";
+    (function () {
+      const SECRET = "حبيبة الطيب";
+      const ENGAGEMENT_START = new Date("2026-09-26T00:00:00");
 
-    function normalizeArabic(text) {
-      return text
-        .trim()
-        .replace(/\s+/g, " ")
-        .replace(/[إأآا]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .toLowerCase();
-    }
+      const slides = [
+        {
+          src: "photo.jpg",
+          tag: "عهدنا",
+          text: "اسمان اجتمعا على النية الطيبة والدعاء؛ من خطوبتنا إلى بيتنا في 2027 بإذن الله."
+        },
+        {
+          src: "graduation-us.jpg",
+          tag: "التخريج",
+          text: "فرحة التخرج ما تكمل إلا بوجودك؛ خطوة فخر جمعت تعب السنين بابتسامة."
+        },
+        {
+          src: "engagement-rings.jpg",
+          tag: "الخطوبة",
+          text: "26 سبتمبر 2026: اليوم اللي صار فيه اسمك أمانًا مكتوبًا في تفاصيل عمري."
+        },
+        {
+          src: "campus-1.jpg",
+          tag: "أيام الجامعة",
+          text: "من ذكريات الجامعة اللي بتفضل دافئة في القلب مهما مرت الأيام."
+        },
+        {
+          src: "graduation-dua.jpg",
+          tag: "فخر دعاء",
+          text: "أجمل ما في التخرج إنك وصلتي له بعزيمة ووقار، ولسه الجاي أحلى."
+        },
+        {
+          src: "engagement-suit.jpg",
+          tag: "استعداد للغد",
+          text: "كل خطوة أخطوها اليوم هي تجهيز لبيت يليق بك وبحلمنا في 2027."
+        },
+        {
+          src: "graduation-taib.jpg",
+          tag: "لحظة تأمل",
+          text: "في زحمة الفرح كان قلبي سابقني إليك، يحمد الله على اختياره."
+        },
+        {
+          src: "campus-2.jpg",
+          tag: "ذكرى لا تُنسى",
+          text: "لقطات بسيطة من أيام الدراسة، لكن أثرها في الذاكرة كبير."
+        },
+        {
+          src: "campus-3.jpg",
+          tag: "بداية الحكاية",
+          text: "كانت مجرد أيام جامعية، فصارت الأساس اللي قامت عليه محبتنا."
+        }
+      ];
 
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.getElementById('errorMsg').textContent = '';
-      if (id === 'password-screen') {
-        setTimeout(() => document.getElementById('passInput').focus(), 200);
+      const moods = {
+        miss: "لو اشتقتِ، افتحي هذا الظرف وتذكّري إن المسافة مؤقتة، وإن 2027 قريبة بإذن الله، وقلبك هو بيتي الأول.",
+        tired: "خذي نفسًا عميقًا يا دعاء؛ ما في تعب يضيع عند الله، وأنا سندك وظهرك في كل خطوة.",
+        happy: "يارب تبقى ضحكتك دايمة؛ فرحتك هي أصدق دعوة تفرّح قلبي وتهوّن عليّ كل الدنيا."
+      };
+
+      const screens = {
+        envelope: document.getElementById("screen-envelope"),
+        lock: document.getElementById("screen-lock"),
+        gift: document.getElementById("screen-gift")
+      };
+
+      const btnOpen = document.getElementById("btn-open");
+      const lockForm = document.getElementById("lock-form");
+      const passInput = document.getElementById("pass-input");
+      const errorMsg = document.getElementById("error-msg");
+      const btnTogglePass = document.getElementById("btn-toggle-pass");
+      const btnBackEnv = document.getElementById("btn-back-env");
+      const btnCopy = document.getElementById("btn-copy");
+      const btnLock = document.getElementById("btn-lock");
+      const toastMsg = document.getElementById("toast-msg");
+
+      const galleryImg = document.getElementById("gallery-img");
+      const galleryTag = document.getElementById("gallery-tag");
+      const galleryText = document.getElementById("gallery-text");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+
+      const moodButtons = Array.from(document.querySelectorAll(".mood-btn"));
+      const moodText = document.getElementById("mood-text");
+
+      let slideIndex = 0;
+
+      function showScreen(name) {
+        Object.keys(screens).forEach((key) => {
+          screens[key].classList.toggle("active", key === name);
+        });
       }
-    }
 
-    function checkPassword() {
-      const value = normalizeArabic(document.getElementById('passInput').value);
-      if (value === normalizeArabic(SECRET_PASSWORD)) {
-        document.getElementById('passInput').value = '';
-        showScreen('letter-screen');
-      } else {
-        document.getElementById('errorMsg').textContent = 'كلمة السر غير صحيحة، حاولي مرة أخرى';
+      function renderSlide(idx) {
+        slideIndex = (idx + slides.length) % slides.length;
+        const item = slides[slideIndex];
+        galleryTag.textContent = item.tag;
+        galleryText.textContent = item.text;
+        galleryImg.alt = item.tag;
+        galleryImg.onerror = function () {
+          this.onerror = null;
+          this.src = "photo.jpg";
+        };
+        galleryImg.src = item.src;
       }
-    }
 
-    function handleEnter(event) {
-      if (event.key === 'Enter') {
-        checkPassword();<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لأغلى شخص عندي</title>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #2a0612;
-      --bg-light: #4a0e20;
-      --gold: #d4af37;
-      --gold-light: #f3d77f;
-      --envelope: #73162b;
-      --envelope-flap: #8c1d37;
-      --text-cream: #f8e8c8;
-    }
+      function updateCounter() {
+        const now = new Date();
+        const diff = Math.max(0, now - ENGAGEMENT_START);
+        const totalSecs = Math.floor(diff / 1000);
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, var(--bg-light), var(--bg-dark) 75%);
-      color: var(--text-cream);
-      font-family: 'Tajawal', sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-x: hidden;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 460px;
-      text-align: center;
-      animation: fadeIn 0.9s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .subtitle {
-      font-size: 1rem;
-      letter-spacing: 1px;
-      color: var(--text-cream);
-      opacity: 0.85;
-      margin-bottom: 10px;
-    }
-
-    .main-title {
-      font-family: 'Amiri', serif;
-      font-size: 2.1rem;
-      line-height: 1.5;
-      color: var(--gold-light);
-      margin-bottom: 35px;
-      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.25);
-    }
-
-    /* تصميم الظرف */
-    .envelope-wrapper {
-      position: relative;
-      width: 260px;
-      height: 170px;
-      margin: 0 auto 38px;
-      cursor: pointer;
-      transition: transform 0.3s ease;
-    }
-
-    .envelope-wrapper:hover {
-      transform: translateY(-4px) scale(1.02);
-    }
-
-    .envelope {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: var(--envelope);
-      border-radius: 6px;
-      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-
-    .envelope::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent 60%);
-    }
-
-    .flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 0;
-      border-left: 130px solid transparent;
-      border-right: 130px solid transparent;
-      border-top: 96px solid var(--envelope-flap);
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.28));
-      z-index: 2;
-    }
-
-    .seal {
-      position: absolute;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #f7e18f, var(--gold) 65%, #9d7b1e);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 0 6px rgba(255,255,255,0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 3;
-      color: #6b4e0d;
-      font-size: 1.5rem;
-    }
-
-    /* الأزرار */
-    .btn {
-      display: inline-block;
-      width: 100%;
-      max-width: 270px;
-      padding: 13px 28px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--gold-light);
-      font-family: 'Tajawal', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .btn:hover {
-      background: var(--gold);
-      color: #2a0612;
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
-    }
-
-    .ornament {
-      margin-top: 28px;
-      color: var(--gold);
-      opacity: 0.75;
-      font-size: 1.1rem;
-      letter-spacing: 3px;
-    }
-
-    /* شاشات الانتقال */
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    /* شاشة كلمة السر والرسالة */
-    .card {
-      background: rgba(42, 6, 18, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 18px;
-      padding: 30px 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    .card h2 {
-      font-family: 'Amiri', serif;
-      color: var(--gold-light);
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      font-size: 0.95rem;
-      opacity: 0.85;
-      margin-bottom: 20px;
-    }
-
-    .input-group {
-      margin-bottom: 16px;
-    }
-
-    input[type="password"] {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-cream);
-      font-size: 1rem;
-      text-align: center;
-      outline: none;
-      font-family: 'Tajawal', sans-serif;
-    }
-
-    input[type="password"]:focus {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
-    }
-
-    .error-msg {
-      color: #ff8e9e;
-      font-size: 0.9rem;
-      min-height: 22px;
-      margin-bottom: 10px;
-    }
-
-    /* الرسالة الداخلية */
-    .letter-box {
-      text-align: right;
-      line-height: 1.95;
-      font-size: 1.05rem;
-      margin-bottom: 22px;
-    }
-
-    .letter-box h3 {
-      font-family: 'Amiri', serif;
-      color: var(--gold-light);
-      font-size: 1.65rem;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .letter-box p {
-      margin-bottom: 14px;
-      opacity: 0.96;
-    }
-
-    .signature {
-      margin-top: 18px;
-      font-family: 'Amiri', serif;
-      font-size: 1.3rem;
-      color: var(--gold-light);
-      text-align: left;
-    }
-
-    /* قسم الذكريات والصورة */
-    .memory-section {
-      margin: 26px 0 22px;
-      padding-top: 20px;
-      border-top: 1px dashed rgba(212, 175, 55, 0.35);
-    }
-
-    .memory-title {
-      font-family: 'Amiri', serif;
-      font-size: 1.4rem;
-      color: var(--gold-light);
-      margin-bottom: 14px;
-    }
-
-    .memory-frame {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: 14px;
-      padding: 10px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .memory-frame img {
-      width: 100%;
-      max-height: 420px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .memory-caption {
-      margin-top: 10px;
-      font-size: 0.95rem;
-      color: var(--text-cream);
-      opacity: 0.9;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-top: 18px;
-      color: var(--gold-light);
-      font-size: 0.9rem;
-      cursor: pointer;
-      opacity: 0.8;
-      text-decoration: underline;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <!-- الشاشة الأولى: الظرف -->
-    <section id="cover-screen" class="screen active">
-      <div class="subtitle">لأغلى شخص عندي</div>
-      <h1 class="main-title">صنعت لك عالمًا صغيرًا،<br>لا يوجد فيه سوانا.</h1>
-
-      <div class="envelope-wrapper" onclick="showScreen('password-screen')">
-        <div class="envelope">
-          <div class="flap"></div>
-          <div class="seal">❤</div>
-        </div>
-      </div>
-
-      <button class="btn" onclick="showScreen('password-screen')">افتحها</button>
-      <div class="ornament">✦ ─ ♡ ─ ✦</div>
-    </section>
-
-    <!-- الشاشة الثانية: كلمة السر -->
-    <section id="password-screen" class="screen">
-      <div class="card">
-        <h2>أدخلي كلمة السر</h2>
-        <p>هذا المكان خاص بنا فقط</p>
-
-        <div class="input-group">
-          <input id="passInput" type="password" placeholder="اكتبي كلمة السر هنا..." onkeypress="handleEnter(event)">
-        </div>
-        <div id="errorMsg" class="error-msg"></div>
-
-        <button class="btn" onclick="checkPassword()">دخول</button>
-        <div>
-          <span class="back-link" onclick="showScreen('cover-screen')">رجوع</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- الشاشة الثالثة: الرسالة والذكريات -->
-    <section id="letter-screen" class="screen">
-      <div class="card">
-        <div class="letter-box">
-          <h3>إلى خطيبتي الغالية</h3>
-          <p>
-            كيف تريدين من مجنون الجمال أن يتصرف بعقلانية، وهو يرى امرأة استطاعت أن تربك مشاعره بكلمة، ثم تعيده إلى نقطة المراهقة. وأعترف لكِ بشيء... أنا مجنون لا يحب أن يطلب الاهتمام، ولا يجيد أن يقول إنه افتقد أحدا، لكنني معك أرتكب كل الحماقات التي كنت أسخر منها في السابق.
-          </p>
-          <p>
-            تستفزين هدوئي، وتختبرين صبري، وتتصرفين وكأنك لا تعرفين مقدار تأثيرك في... ثم تأتين بكلمة عادية، فتجدينني قد نسيت كل ما كنت أنوي عتابك عليه.
-          </p>
-          <p>
-            لا أعرف كيف استطعت أن تجمعي بين قدرتك على إغضابي وقدرتك على مصالحة دون أن تعتذري حتي،
-          </p>
-          <p>
-            لكن تذكري شيئا واحدا أنا لست مجنون يبحث عن امرأة توافقه في كل شيء، بل مجنون أحب جمال المراه يستطيع أن يختلف معها ألف مرة، ثم يظل في نهاي كل خلاف يتمنى ألّا يخسر ذاك الجمال.
-          </p>
-          <p>
-            وهذه مشكلتي معك... أنني كلما حاولت الانتصار عليك، اكتشفتُ أنني أكثر رجل يخشى أن يفقد الجمال.
-          </p>
-          <div class="signature">من: خطيبك الطيب</div>
-        </div>
-
-        <!-- صورة الذكريات -->
-        <div class="memory-section">
-          <div class="memory-title">✦ من أجمل ذكرياتنا ✦</div>
-          <div class="memory-frame">
-            <img src="photo.jpg" alt="ذكرياتنا يوم التخرج">
-            <div class="memory-caption">لحظة جمعتنا وتستاهل تفضل محفوظة هنا دايمًا ❤</div>
-          </div>
-        </div>
-
-        <button class="btn" onclick="showScreen('cover-screen')">إغلاق الظرف</button>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const SECRET_PASSWORD = "حبيبة الطيب";
-
-    function normalizeArabic(text) {
-      return text
-        .trim()
-        .replace(/\s+/g, " ")
-        .replace(/[إأآا]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .toLowerCase();
-    }
-
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.getElementById('errorMsg').textContent = '';
-      if (id === 'password-screen') {
-        setTimeout(() => document.getElementById('passInput').focus(), 200);
+        document.getElementById("c-days").textContent = days;
+        document.getElementById("c-hours").textContent = hours;
+        document.getElementById("c-mins").textContent = mins;
+        document.getElementById("c-secs").textContent = secs;
       }
-    }
 
-    function checkPassword() {
-      const value = normalizeArabic(document.getElementById('passInput').value);
-      if (value === normalizeArabic(SECRET_PASSWORD)) {
-        document.getElementById('passInput').value = '';
-        showScreen('letter-screen');
-      } else {
-        document.getElementById('errorMsg').textContent = 'كلمة السر غير صحيحة، حاولي مرة أخرى';
-      }
-    }
+      btnOpen.addEventListener("click", function () {
+        errorMsg.textContent = "";
+        passInput.value = "";
+        showScreen("lock");
+        setTimeout(() => passInput.focus(), 120);
+      });
 
-    function handleEnter(event) {
-      if (event.key === 'Enter') {
-        checkPassword();
-      }
-    }
+      btnTogglePass.addEventListener("click", function () {
+        const isPass = passInput.type === "password";
+        passInput.type = isPass ? "text" : "password";
+        btnTogglePass.textContent = isPass ? "إخفاء كلمة السر" : "إظهار كلمة السر";
+      });
+
+      btnBackEnv.addEventListener("click", function () {
+        showScreen("envelope");
+      });
+
+      lockForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (passInput.value.trim() === SECRET) {
+          errorMsg.textContent = "";
+          showScreen("gift");
+        } else {
+          errorMsg.textContent = "كلمة السر غير صحيحة، جرّبي مرة ثانية.";
+        }
+      });
+
+      btnPrev.addEventListener("click", () => renderSlide(slideIndex - 1));
+      btnNext.addEventListener("click", () => renderSlide(slideIndex + 1));
+
+      moodButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          moodButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          moodText.textContent = moods[btn.dataset.mood] || moods.miss;
+        });
+      });
+
+      btnCopy.addEventListener("click", async function () {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          toastMsg.textContent = "تم نسخ الرابط بنجاح.";
+        } catch (_) {
+          toastMsg.textContent = window.location.href;
+        }
+      });
+
+      btnLock.addEventListener("click", function () {
+        passInput.value = "";
+        toastMsg.textContent = "";
+        showScreen("envelope");
+      });
+
+      moodText.textContent = moods.miss;
+      renderSlide(0);
+      updateCounter();
+      setInterval(updateCounter, 1000);
+    })();
   </script>
-
-</body>
-</html>
-      }
-    }
-  </script>
-
 </body>
 </html>
